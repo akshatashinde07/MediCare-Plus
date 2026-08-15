@@ -1,4 +1,4 @@
-MediVault is a web-based Electronic Health Record (EHR) system designed to provide secure and organized management of patient medical information.
+MediCare Plus is a web-based Electronic Health Record (EHR) system designed to provide secure and organized management of patient medical information.
 
 The system provides separate interfaces for patients and doctors, allowing patients to manage their medical records and appointments while registered doctors can access authorized patient information.
 
