@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Portal | MediCare+</title>
+    <!-- Google Font - Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #E0F2FE 0%, #F8FAFC 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .auth-container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+            overflow: hidden;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .auth-logo-header {
+            background: linear-gradient(135deg, #0EA5E9, #1E3A8A);
+            color: #ffffff;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .auth-logo-header .logo {
+            color: #ffffff;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .auth-logo-header p {
+            font-size: 14px;
+            opacity: 0.85;
+        }
+
+        .auth-tabs {
+            display: flex;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .auth-tab-btn {
+            flex: 1;
+            padding: 16px;
+            background: none;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            color: #64748B;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            outline: none;
+        }
+
+        .auth-tab-btn.active {
+            color: #0EA5E9;
+            border-bottom: 3px solid #0EA5E9;
+            background: #F8FAFC;
+        }
+
+        .auth-form-body {
+            padding: 40px 30px;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1E293B;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-group label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #475569;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 16px;
+            color: #94A3B8;
+        }
+
+        .input-wrapper input, .input-wrapper select {
+            width: 100%;
+            padding: 14px 16px 14px 44px;
+            border: 1px solid #CBD5E1;
+            border-radius: 10px;
+            font-size: 15px;
+            color: #1E293B;
+            outline: none;
+            transition: border 0.3s;
+            background: #ffffff;
+        }
+
+        .input-wrapper input:focus, .input-wrapper select:focus {
+            border-color: #0EA5E9;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+        }
+
+        .input-wrapper .toggle-password {
+            position: absolute;
+            right: 16px;
+            left: auto;
+            cursor: pointer;
+            color: #64748B;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .forgot-link-wrapper {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .forgot-link-wrapper button {
+            background: none;
+            border: none;
+            color: #0EA5E9;
+            font-weight: 500;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .auth-btn-primary {
+            background: #0EA5E9;
+            color: #ffffff;
+        }
+
+        .auth-btn-primary:hover {
+            background: #0284C7;
+        }
+
+        .auth-btn-secondary {
+            background: #F1F5F9;
+            color: #475569;
+            border: 1px solid #E2E8F0;
+            margin-top: 15px;
+        }
+
+        .auth-btn-secondary:hover {
+            background: #E2E8F0;
+        }
+
+        .auth-footer-note {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 13px;
+            color: #64748B;
+        }
+
+        .auth-footer-note a {
+            color: #0EA5E9;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-footer-note a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message-box {
+            background: #FEF2F2;
+            color: #991B1B;
+            border: 1px solid #FCA5A5;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .success-message-box {
+            background: #F0FDF4;
+            color: #166534;
+            border: 1px solid #86EFAC;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-home-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 20px;
+            color: #64748B;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .back-home-link:hover {
+            color: #0EA5E9;
+        }
+
+        /* Responsive Form adjustments */
+        @media(max-width: 480px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .auth-form-body {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-wrap">
+        <div class="auth-container">
+            <div class="auth-logo-header">
+                <div class="logo">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    <span>MediCare+</span>
+                </div>
+                <p>Secure Patient Access Portal</p>
+            </div>
+
+            <div class="auth-tabs" id="authTabs">
+                <button class="auth-tab-btn active" onclick="switchTab('login')">Sign In</button>
+                <button class="auth-tab-btn" onclick="switchTab('register')">Register</button>
+            </div>
+
+            <div class="auth-form-body">
+                <!-- Alerts -->
+                <div class="error-message-box" id="errorAlert">
+                    <i class="fa-solid fa-circle-xmark"></i> <span id="errorAlertText">Error Message</span>
+                </div>
+                <div class="success-message-box" id="successAlert">
+                    <i class="fa-solid fa-circle-check"></i> <span id="successAlertText">Success Message</span>
+                </div>
+
+                <!-- ================= PATIENT LOGIN ================= -->
+                <form id="loginForm" class="auth-form active">
+                    <div class="form-title">Welcome Back</div>
+                    <div class="input-group">
+                        <label for="loginEmail">Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" id="loginEmail" placeholder="name@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="loginPassword" placeholder="••••••••" required>
+                            <i class="fa-solid fa-eye toggle-password" onclick="togglePasswordVisibility('loginPassword', this)"></i>
+                        </div>
+                    </div>
+
+                    <div class="forgot-link-wrapper">
+                        <button type="button" onclick="switchView('forgot')">Forgot Password?</button>
+                    </div>
+
+                    <button type="submit" class="auth-btn auth-btn-primary">
+                        Sign In <i class="fa-solid fa-right-to-bracket"></i>
+                    </button>
+                    
+                    <p class="auth-footer-note">Demo Access: <strong>patient@medicare.com</strong> / <strong>password123</strong></p>
+                </form>
+
+                <!-- ================= PATIENT REGISTER ================= -->
+                <form id="registerForm" class="auth-form">
+                    <div class="form-title">Create Account</div>
+                    
+                    <div class="input-group">
+                        <label for="regName">Full Name</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="regName" placeholder="John Doe" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="regEmail">Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" id="regEmail" placeholder="name@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="regPhone">Phone Number</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-phone"></i>
+                                <input type="tel" id="regPhone" placeholder="10 digits" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="regDob">Date of Birth</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-calendar"></i>
+                                <input type="date" id="regDob" required style="padding-left: 40px; font-size:13px;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="regGender">Gender</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-venus-mars"></i>
+                            <select id="regGender" required>
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="regPass">Password</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock"></i>
+                                <input type="password" id="regPass" placeholder="Min 6 chars" minlength="6" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="regConfirm">Confirm Password</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <input type="password" id="regConfirm" placeholder="Confirm" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="auth-btn auth-btn-primary">
+                        Register Account <i class="fa-solid fa-user-plus"></i>
+                    </button>
+                </form>
+
+                <!-- ================= PATIENT FORGOT PASSWORD ================= -->
+                <form id="forgotForm" class="auth-form">
+                    <div class="form-title">Reset Password</div>
+                    <p style="font-size: 13px; color:#64748B; margin-bottom: 20px;">
+                        Enter your registered email below and our system will generate a demonstration recovery link.
+                    </p>
+
+                    <div class="input-group">
+                        <label for="forgotEmail">Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" id="forgotEmail" placeholder="name@example.com" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="auth-btn auth-btn-primary">
+                        Send Reset Link <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+
+                    <button type="button" class="auth-btn auth-btn-secondary" onclick="switchView('login')">
+                        Back to Login
+                    </button>
+                </form>
+
+                <!-- Back to Main Site -->
+                <div class="text-center" style="margin-top: 25px; border-top:1px solid #F1F5F9; padding-top: 15px;">
+                    <a href="index.html" class="back-home-link">
+                        <i class="fa-solid fa-arrow-left"></i> Back to Main Website
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        function togglePasswordVisibility(fieldId, icon) {
+            const field = document.getElementById(fieldId);
+            if (field.type === "password") {
+                field.type = "text";
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash");
+            } else {
+                field.type = "password";
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
+            }
+        }
+
+        // View Toggles
+        function switchTab(tab) {
+            const tabs = document.querySelectorAll(".auth-tab-btn");
+            const forms = document.querySelectorAll(".auth-form");
+            
+            // Clear Alerts
+            hideAlerts();
+
+            // Tabs
+            tabs[0].classList.toggle("active", tab === 'login');
+            tabs[1].classList.toggle("active", tab === 'register');
+
+            // Forms
+            document.getElementById("loginForm").classList.toggle("active", tab === 'login');
+            document.getElementById("registerForm").classList.toggle("active", tab === 'register');
+            document.getElementById("forgotForm").classList.remove("active");
+            
+            document.getElementById("authTabs").style.display = "flex";
+        }
+
+        function switchView(view) {
+            hideAlerts();
+            document.getElementById("loginForm").classList.remove("active");
+            document.getElementById("registerForm").classList.remove("active");
+            
+            if (view === 'forgot') {
+                document.getElementById("authTabs").style.display = "none";
+                document.getElementById("forgotForm").classList.add("active");
+            } else {
+                switchTab('login');
+            }
+        }
+
+        function hideAlerts() {
+            document.getElementById("errorAlert").style.display = "none";
+            document.getElementById("successAlert").style.display = "none";
+        }
+
+        function showError(msg) {
+            document.getElementById("errorAlertText").innerText = msg;
+            document.getElementById("errorAlert").style.display = "flex";
+            document.getElementById("successAlert").style.display = "none";
+        }
+
+        function showSuccess(msg) {
+            document.getElementById("successAlertText").innerText = msg;
+            document.getElementById("successAlert").style.display = "flex";
+            document.getElementById("errorAlert").style.display = "none";
+        }
+
+        // Handle Forms Submissions
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            hideAlerts();
+
+            const email = document.getElementById("loginEmail").value.trim();
+            const pass = document.getElementById("loginPassword").value;
+
+            // Helper to finish login once a user object (with role) is resolved.
+            function completeLogin(user) {
+                // Save JWT/logged-in user (local fallback won't have a token).
+                localStorage.setItem("token", localStorage.getItem("token") || "local-session");
+                localStorage.setItem("currentUser", JSON.stringify(user));
+
+                // Save session for dashboard (ApiService.getCurrentUser reads sessionStorage["mc_current_user"])
+                // Merge with any local profile data (phone/dob/gender) so the dashboard profile form works.
+                const storedUsers = JSON.parse(localStorage.getItem("mc_users") || "[]");
+                const localProfile = storedUsers.find(u => u.email === user.email) || {};
+                sessionStorage.setItem(
+                    "mc_current_user",
+                    JSON.stringify({ ...user, ...localProfile })
+                );
+
+                showSuccess("Login Successful!");
+
+                setTimeout(() => {
+                    if (user.role === "admin") {
+                        window.location.href = "admin.html";
+                    } else if (user.role === "doctor") {
+                        window.location.href = "doctor-dashboard.html";
+                    } else {
+                        window.location.href = "dashboard.html";
+                    }
+                }, 1000);
+            }
+
+            // 1. Try the backend first.
+            try {
+                const response = await fetch("http://localhost:5000/api/auth/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ email, password: pass })
+                });
+
+                const res = await response.json();
+
+                if (res.success) {
+                    completeLogin(res.user);
+                    return;
+                }
+
+                // Backend said invalid -> fall through to local auth.
+            } catch (err) {
+                console.warn("Backend login unavailable; using local auth.", err);
+            }
+
+            // 2. Local fallback (uses the local mc_users store, same design as doctor-login).
+            const localRes = await ApiService.loginUser(email, pass);
+            if (localRes.success) {
+                completeLogin(localRes.user);
+            } else {
+                showError(localRes.message || "Invalid credentials.");
+            }
+        });
+
+        document.getElementById("registerForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            hideAlerts();
+
+            const name = document.getElementById("regName").value.trim();
+            const email = document.getElementById("regEmail").value.trim();
+            const phone = document.getElementById("regPhone").value.trim();
+            const dob = document.getElementById("regDob").value;
+            const gender = document.getElementById("regGender").value;
+            const pass = document.getElementById("regPass").value;
+            const confirm = document.getElementById("regConfirm").value;
+
+            // Password confirmation check
+            if (pass !== confirm) {
+                showError("Passwords do not match. Please verify.");
+                return;
+            }
+
+            // Phone length check
+            if (phone.length !== 10) {
+                showError("Please enter a valid 10-digit mobile number.");
+                return;
+            }
+
+// Save the registration through the backend; fall back to local if unavailable.
+            let registered = false;
+            try {
+                const response = await fetch("http://localhost:5000/api/auth/register", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ name, email, phone, password: pass })
+                });
+                const res = await response.json();
+                if (res.success) {
+                    registered = true;
+                } else if (!/already registered/i.test(res.message || "")) {
+                    showError(res.message);
+                    return;
+                }
+            } catch (err) {
+                console.warn("Backend registration unavailable; using local auth.", err);
+            }
+
+            // Local fallback: ensures the demo works without the backend and
+            // seeds the per-patient records so the dashboard is ready.
+            const localRes = await ApiService.registerUser({
+                name,
+                email,
+                phone,
+                dob: document.getElementById("regDob").value,
+                gender: document.getElementById("regGender").value,
+                password: pass
+            });
+
+            if (!localRes.success && !registered) {
+                showError(localRes.message || "Registration failed.");
+                return;
+            }
+
+            // Persist combined session & navigate to the dashboard.
+            const createdUser = JSON.parse(
+                sessionStorage.getItem("mc_current_user") ||
+                localStorage.getItem("currentUser") || "null"
+            ) || {
+                name,
+                email,
+                phone,
+                role: "patient"
+            };
+
+            localStorage.setItem("currentUser", JSON.stringify(createdUser));
+            localStorage.setItem("token", localStorage.getItem("token") || "local-session");
+            sessionStorage.setItem("mc_current_user", JSON.stringify(createdUser));
+
+            showSuccess("Account created successfully!");
+
+            setTimeout(() => {
+                window.location.href = "dashboard.html";
+            }, 1500);
+        });
+
+        document.getElementById("forgotForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            hideAlerts();
+
+            const email = document.getElementById("forgotEmail").value.trim();
+            const res = await ApiService.forgotPassword(email);
+            if (res.success) {
+                showSuccess(res.message);
+                document.getElementById("forgotEmail").value = "";
+            } else {
+                showError(res.message);
+            }
+        });
+/*
+        // Redirect check: If already logged in, send directly to dashboard
+        window.addEventListener("load", () => {
+           const user = JSON.parse(localStorage.getItem("currentUser"));
+            if (user) {
+                if (user.role === 'patient') window.location.href = "dashboard.html";
+                else if (user.role === 'doctor') window.location.href = "doctor-dashboard.html";
+                else if (user.role === 'admin') window.location.href = "admin.html";
+            }
+        });
+        */
+    </script>
+</body>
+</html>

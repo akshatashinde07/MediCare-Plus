@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Portal Login | MediCare+</title>
+    <!-- Google Font - Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            font-family: 'Poppins', sans-serif;
+            color: #E2E8F0;
+        }
+
+        .auth-container {
+            background: #1E293B;
+            width: 100%;
+            max-width: 480px;
+            border-radius: 20px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            border: 1px solid rgba(51, 65, 85, 0.8);
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .auth-logo-header {
+            background: linear-gradient(135deg, #1E3A8A, #0EA5E9);
+            color: #ffffff;
+            padding: 35px 30px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .auth-logo-header .logo {
+            color: #ffffff;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .auth-logo-header p {
+            font-size: 14px;
+            opacity: 0.9;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .restricted-warning-banner {
+            background: #7F1D1D;
+            border-bottom: 1px solid #B91C1C;
+            padding: 14px 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: #FECACA;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .restricted-warning-banner i {
+            font-size: 18px;
+            margin-top: 2px;
+            color: #F87171;
+        }
+
+        .auth-form-body {
+            padding: 40px 30px;
+        }
+
+        .form-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #F8FAFC;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-group label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #94A3B8;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 16px;
+            color: #64748B;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 14px 16px 14px 44px;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            font-size: 15px;
+            color: #F8FAFC;
+            outline: none;
+            transition: all 0.3s;
+            background: #0F172A;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #38BDF8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+        }
+
+        .input-wrapper .toggle-password {
+            position: absolute;
+            right: 16px;
+            left: auto;
+            cursor: pointer;
+            color: #64748B;
+        }
+
+        .forgot-link-wrapper {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 25px;
+        }
+
+        .forgot-link-wrapper button {
+            background: none;
+            border: none;
+            color: #38BDF8;
+            font-weight: 500;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .auth-btn-primary {
+            background: #38BDF8;
+            color: #0F172A;
+        }
+
+        .auth-btn-primary:hover {
+            background: #7DD3FC;
+        }
+
+        .error-message-box {
+            background: #7F1D1D;
+            color: #FEE2E2;
+            border: 1px solid #991B1B;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .success-message-box {
+            background: #064E3B;
+            color: #D1FAE5;
+            border: 1px solid #065F46;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-home-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 20px;
+            color: #64748B;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .back-home-link:hover {
+            color: #38BDF8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-wrap">
+        <div class="auth-container">
+            <div class="auth-logo-header">
+                <div class="logo">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    <span>MediCare+</span>
+                </div>
+                <p>CLINICAL PRACTITIONER PORTAL</p>
+            </div>
+
+            <div class="restricted-warning-banner">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <div>
+                    <strong>RESTRICTED ACCESS AREA:</strong> This network contains HIPAA regulated patient health records. Access is restricted exclusively to verified medical professionals. Illegal entry attempts will be logged.
+                </div>
+            </div>
+
+<div class="auth-tabs" id="authTabs" style="display:flex; border-bottom:1px solid #334155;">
+                <button class="auth-tab-btn active" id="tabLoginBtn" onclick="switchDocTab('login')" style="flex:1; padding:16px; background:none; border:none; font-size:15px; font-weight:600; color:#64748B; cursor:pointer;">Sign In</button>
+                <button class="auth-tab-btn" id="tabRegisterBtn" onclick="switchDocTab('register')" style="flex:1; padding:16px; background:none; border:none; font-size:15px; font-weight:600; color:#64748B; cursor:pointer;">Register</button>
+            </div>
+
+            <div class="auth-form-body">
+                <!-- Alerts -->
+                <div class="error-message-box" id="errorAlert">
+                    <i class="fa-solid fa-circle-xmark"></i> <span id="errorAlertText">Error Message</span>
+                </div>
+                <div class="success-message-box" id="successAlert">
+                    <i class="fa-solid fa-circle-check"></i> <span id="successAlertText">Success Message</span>
+                </div>
+
+                <!-- ================= DOCTOR LOGIN ================= -->
+                <form id="doctorLoginForm">
+                    <div class="form-title">Practitioner Sign In</div>
+                    
+                    <div class="input-group">
+                        <label for="docEmail">Registered Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" id="docEmail" placeholder="you@medicare.com" required autocomplete="email">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="docPassword">Security Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="docPassword" placeholder="••••••••" required autocomplete="current-password">
+                            <i class="fa-solid fa-eye toggle-password" onclick="togglePasswordVisibility('docPassword', this)"></i>
+                        </div>
+                    </div>
+
+                    <div class="forgot-link-wrapper">
+                        <button type="button" onclick="triggerForgotPassword()">Forgot Credentials?</button>
+                    </div>
+
+                    <button type="submit" class="auth-btn auth-btn-primary">
+                        Verify and Enter <i class="fa-solid fa-shield-checkmark"></i>
+                    </button>
+                    
+                    <p class="auth-footer-note" style="color: #64748B; text-align:center; margin-top:25px;">
+                        New practitioner? <a href="javascript:void(0)" onclick="switchDocTab('register')" style="color:#38BDF8; font-weight:600;">Register here</a>
+                    </p>
+                </form>
+
+                <!-- ================= DOCTOR REGISTER ================= -->
+                <form id="doctorRegisterForm" style="display:none;">
+                    <div class="form-title">Create Practitioner Account</div>
+                    <p style="font-size:13px; color:#94A3B8; margin-bottom:20px;">
+                        Select your name from the MediCare+ specialist directory and set a login password.
+                    </p>
+
+                    <div class="input-group">
+                        <label for="regDocSelect">Select Your Doctor Profile</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user-doctor"></i>
+                            <select id="regDocSelect" required style="width:100%; padding:14px 16px 14px 44px; border:1px solid #334155; border-radius:10px; font-size:15px; color:#F8FAFC; background:#0F172A; outline:none;">
+                                <option value="">-- Select Doctor --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="regDocEmail">Professional Email</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" id="regDocEmail" placeholder="you@medicare.com" required autocomplete="email">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="regDocPassword">Create Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="regDocPassword" placeholder="Min 6 characters" minlength="6" required autocomplete="new-password">
+                            <i class="fa-solid fa-eye toggle-password" onclick="togglePasswordVisibility('regDocPassword', this)"></i>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="regDocConfirm">Confirm Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <input type="password" id="regDocConfirm" placeholder="Confirm password" required autocomplete="new-password">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="auth-btn auth-btn-primary">
+                        Register & Enter <i class="fa-solid fa-user-plus"></i>
+                    </button>
+                </form>
+
+                <!-- Back Link -->
+                <div class="text-center" style="margin-top: 25px; border-top:1px solid #334155; padding-top: 15px; text-align:center;">
+                    <a href="index.html" class="back-home-link">
+                        <i class="fa-solid fa-arrow-left"></i> Back to Main Portal
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        function togglePasswordVisibility(fieldId, icon) {
+            const field = document.getElementById(fieldId);
+            if (field.type === "password") {
+                field.type = "text";
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash");
+            } else {
+                field.type = "password";
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
+            }
+        }
+
+function switchDocTab(tab) {
+            hideAlerts();
+            const loginForm = document.getElementById("doctorLoginForm");
+            const regForm = document.getElementById("doctorRegisterForm");
+            const tabLogin = document.getElementById("tabLoginBtn");
+            const tabReg = document.getElementById("tabRegisterBtn");
+
+            if (tab === "register") {
+                loginForm.style.display = "none";
+                regForm.style.display = "block";
+                tabLogin.classList.remove("active");
+                tabReg.classList.add("active");
+                tabLogin.style.color = "#64748B";
+                tabLogin.style.borderBottom = "none";
+                tabReg.style.color = "#38BDF8";
+                tabReg.style.borderBottom = "3px solid #38BDF8";
+            } else {
+                loginForm.style.display = "block";
+                regForm.style.display = "none";
+                tabReg.classList.remove("active");
+                tabLogin.classList.add("active");
+                tabReg.style.color = "#64748B";
+                tabReg.style.borderBottom = "none";
+                tabLogin.style.color = "#38BDF8";
+                tabLogin.style.borderBottom = "3px solid #38BDF8";
+            }
+        }
+
+        // Populate the doctor directory dropdown from the backend.
+        async function populateDoctorDropdown() {
+            const select = document.getElementById("regDocSelect");
+            if (!select) return;
+
+            let doctors = [];
+            try {
+                const response = await fetch("http://localhost:5000/api/doctors");
+                const data = await response.json();
+                if (data.success) doctors = data.doctors;
+            } catch (err) {
+                console.warn("Backend doctors unavailable, using local list.", err);
+            }
+
+            if (!doctors.length) {
+                doctors = ApiService.getDoctorsLocal();
+            }
+
+            doctors.forEach(doc => {
+                const id = doc._id || doc.id;
+                const name = doc.name || "";
+                const dept = doc.department || "";
+                const specialty = doc.specialty || "";
+                select.innerHTML += `<option value="${id}" data-department="${dept}" data-specialty="${specialty}">${name} — ${dept} (${specialty})</option>`;
+            });
+        }
+
+        // Doctor REGISTER form submission
+        document.getElementById("doctorRegisterForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            hideAlerts();
+
+            const doctorId = document.getElementById("regDocSelect").value;
+            const selectedOption = document.getElementById("regDocSelect").options[document.getElementById("regDocSelect").selectedIndex];
+            const name = selectedOption.textContent.split(" — ")[0].trim();
+            const department = selectedOption.getAttribute("data-department") || "";
+            const specialty = selectedOption.getAttribute("data-specialty") || "";
+            const email = document.getElementById("regDocEmail").value.trim();
+            const password = document.getElementById("regDocPassword").value;
+            const confirm = document.getElementById("regDocConfirm").value;
+
+            if (!doctorId) {
+                showError("Please select your doctor profile from the directory.");
+                return;
+            }
+            if (password !== confirm) {
+                showError("Passwords do not match. Please verify.");
+                return;
+            }
+
+            const res = await ApiService.registerDoctor({
+                name,
+                email,
+                password,
+                doctorId,
+                department,
+                specialty
+            });
+
+            if (res.success) {
+                showSuccess("Doctor account created. Redirecting to your clinical dashboard...");
+                setTimeout(() => {
+                    window.location.href = "doctor-dashboard.html";
+                }, 1200);
+            } else {
+                showError(res.message || "Registration failed.");
+            }
+        });
+
+        function hideAlerts() {
+            document.getElementById("errorAlert").style.display = "none";
+            document.getElementById("successAlert").style.display = "none";
+        }
+
+        function showError(msg) {
+            document.getElementById("errorAlertText").innerText = msg;
+            document.getElementById("errorAlert").style.display = "flex";
+            document.getElementById("successAlert").style.display = "none";
+        }
+
+        function showSuccess(msg) {
+            document.getElementById("successAlertText").innerText = msg;
+            document.getElementById("successAlert").style.display = "flex";
+            document.getElementById("errorAlert").style.display = "none";
+        }
+
+        document.getElementById("doctorLoginForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            hideAlerts();
+
+            const username = document.getElementById("docEmail").value.trim();
+            const password = document.getElementById("docPassword").value;
+
+            const res = await ApiService.loginUser(username, password);
+            if (res.success) {
+                if (res.user.role === 'doctor') {
+                    showSuccess("Verification Successful. Accessing Clinical Dashboard...");
+                    setTimeout(() => {
+                        window.location.href = "doctor-dashboard.html";
+                    }, 1000);
+                } else {
+                    showError("Access Denied. This login is reserved for clinical staff only.");
+                    ApiService.logoutUser(); // clear patient session if active
+                }
+            } else {
+                showError(res.message);
+            }
+        });
+
+        function triggerForgotPassword() {
+            hideAlerts();
+            showSuccess("Credentials recovery notification forwarded to medical IT desk.");
+        }
+
+// Redirect check: If already logged in
+        window.addEventListener("load", () => {
+            populateDoctorDropdown();
+            const user = ApiService.getCurrentUser();
+            if (user && user.role === 'doctor') {
+                window.location.href = "doctor-dashboard.html";
+            }
+        });
+    </script>
+</body>
+</html>

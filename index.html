@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Character Encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Responsive Website -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Website Title -->
+    <title>MediCare+ | Your Health, Our Priority</title>
+
+    <!-- Google Font - Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ========= HEADER ========= -->
+    <header>
+    <nav class="navbar">
+
+        <!-- LOGO -->
+        <div class="logo">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <span>MediCare+</span>
+        </div>
+
+        <!-- MAIN NAVIGATION -->
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#departments">Departments</a></li>
+            <li><a href="#doctors">Find a Doctor</a></li>
+            <li><a href="#packages">Health Packages</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <!-- LOGIN / DASHBOARD / LOGOUT -->
+<!-- script.js controls this area -->
+        <div class="nav-actions" id="navActions">
+            <a href="auth.html" class="btn nav-btn">
+                Login / Register
+            </a>
+            <a href="doctor-login.html" class="btn-text nav-btn-text" title="Practitioner Portal">
+                <i class="fa-solid fa-user-doctor"></i> Doctor Login
+            </a>
+        </div>
+
+        <!-- MOBILE MENU -->
+        <div class="menu-toggle">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+    </nav>
+</header>
+
+    <!-- ========= EMERGENCY FLASH BANNER ========= -->
+    <div class="emergency-alert-banner">
+        <div class="banner-content">
+            <span class="pulse-icon"><i class="fa-solid fa-circle-exclamation"></i></span>
+            <strong>24/7 Emergency Support Hotline:</strong> 
+            <span class="emergency-phone">+91 99999 10899 (Demo Placeholder)</span>
+            <span class="separator">|</span>
+            <span>Ambulance Dispatch active across Mumbai.</span>
+            <a href="#emergency" class="btn-alert-link">Emergency Guide &rarr;</a>
+        </div>
+    </div>
+
+    <!-- ========= MAIN ========= -->
+    <main>
+        <!-- ================= HERO SECTION ================= -->
+        <section class="hero reveal" id="home">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fa-solid fa-shield-halved"></i> Trustworthy Healthcare
+                </div>
+                <h1>Your Health,<br><span class="highlight">Our Priority</span></h1>
+                <p>
+                    Welcome to MediCare+, your premium healthcare portal. 
+                    Discover verified specialists, book immediate consultations, securely share medical profiles, and manage records through our clinical network.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#appointment" class="btn">Book Appointment</a>
+                    <a href="#doctors" class="btn-secondary">Find a Doctor</a>
+                </div>
+                <div class="hero-emergency-badge">
+                    <i class="fa-solid fa-clock"></i> Emergency assistance is always online.
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <img src="images/doctor.png" alt="Professional Doctor">
+            </div>
+        </section>
+
+        <!-- ================= STATS SECTION ================= -->
+        <section class="stats-counter-section">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    <div class="num" data-val="120">12+</div>
+                    <p>Verified Specialists</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fa-solid fa-hospital-user"></i>
+                    <div class="num" data-val="50000">50K+</div>
+                    <p>Happy Patients Served</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fa-solid fa-hospital"></i>
+                    <div class="num" data-val="18">18</div>
+                    <p>Medical Departments</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fa-solid fa-truck-medical"></i>
+                    <div class="num">24/7</div>
+                    <p>Emergency Ambulance</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ABOUT SECTION ================= -->
+        <section class="about reveal" id="about">
+            <div class="about-image">
+                <img src="images/about.png" alt="Hospital Building">
+            </div>
+
+            <div class="about-content">
+                <h5>ABOUT MEDICARE+</h5>
+                <h2>Providing Quality Healthcare With Compassion & Excellence</h2>
+                <p>
+                    MediCare+ is a modern digital health network connecting patients with leading physicians. We bridge clinical infrastructure with digital-first patient portals to ensure smooth, secure, and rapid treatment delivery.
+                </p>
+
+                <div class="about-grid-cards">
+                    <div class="about-card-item">
+                        <div class="about-icon"><i class="fa-solid fa-user-shield"></i></div>
+                        <h4>Patient-First Focus</h4>
+                        <p>Your privacy and comfort dictate every medical choice we make.</p>
+                    </div>
+                    <div class="about-card-item">
+                        <div class="about-icon"><i class="fa-solid fa-microscope"></i></div>
+                        <h4>Modern Tech</h4>
+                        <p>State of the art medical diagnostics and digitized report uploads.</p>
+                    </div>
+                    <div class="about-card-item">
+                        <div class="about-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                        <h4>Patient Safety</h4>
+                        <p>High-grade sanitization protocols and certified hospital care.</p>
+                    </div>
+                    <div class="about-card-item">
+                        <div class="about-icon"><i class="fa-solid fa-headset"></i></div>
+                        <h4>24×7 Support</h4>
+                        <p>Physicians on-duty around the clock to support urgent cases.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= MEDICAL DEPARTMENTS ================= -->
+        <section class="departments reveal" id="departments">
+            <h2 class="section-title">Medical Specialties & Departments</h2>
+            <p class="section-subtitle">Select a specialty to explore doctors and schedule targeted consultations</p>
+            
+            <div class="department-grid" id="departmentGrid">
+                <!-- Will be dynamically populated with top departments, with a load-more option -->
+            </div>
+            <div class="text-center mt-3">
+                <button class="btn-secondary" id="toggleAllDeptsBtn">Show All 18 Departments</button>
+            </div>
+        </section>
+
+        <!-- ================= DOCTOR DIRECTORY (FIND A DOCTOR) ================= -->
+        <section class="doctors-directory reveal" id="doctors">
+            <h2 class="section-title">Find a Doctor</h2>
+            <p class="section-subtitle">Search verified medical profiles and book slots instantly</p>
+
+            <div class="search-filter-panel">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="doctorSearchInput" placeholder="Search doctors by name, specialty or bio...">
+                </div>
+
+                <div class="filters-row">
+                    <div class="filter-select-wrapper">
+                        <label for="deptFilter">Department</label>
+                        <select id="deptFilter">
+                            <option value="">All Departments</option>
+                            <!-- Dynamic -->
+                        </select>
+                    </div>
+
+                    <div class="filter-select-wrapper">
+                        <label for="locationFilter">Location</label>
+                        <select id="locationFilter">
+                            <option value="">All Locations</option>
+                            <option value="Main Branch">Main Branch, Mumbai</option>
+                            <option value="Annex">Annex, Mumbai</option>
+                            <option value="Clinic">Clinic, Mumbai</option>
+                            <option value="Dental Wing">Dental Wing, Mumbai</option>
+                            <option value="Eye Care">Eye Care Center, Mumbai</option>
+                            <option value="Women's Health">Women's Health, Mumbai</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-select-wrapper">
+                        <label for="availabilityFilter">Availability</label>
+                        <select id="availabilityFilter">
+                            <option value="">Any Day</option>
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                            <option value="Saturday">Saturday</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-select-wrapper">
+                        <label for="experienceFilter">Experience</label>
+                        <select id="experienceFilter">
+                            <option value="">Any Experience</option>
+                            <option value="5">5+ Years</option>
+                            <option value="10">10+ Years</option>
+                            <option value="15">15+ Years</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="search-meta">
+                    <span id="resultsCount">0 Doctors found</span>
+                    <button class="btn-text" id="clearFiltersBtn">Reset Filters</button>
+                </div>
+            </div>
+
+            <div class="doctor-results-grid" id="doctorResultsGrid">
+                <!-- Populate via JS -->
+            </div>
+        </section>
+
+        <!-- ================= APPOINTMENT BOOKING SYSTEM ================= -->
+        <section class="appointment reveal" id="appointment">
+            <div class="appointment-content">
+                <div class="form-wrapper">
+                    <h2 class="section-title">Schedule Appointment</h2>
+                    <p>Complete the form below to lock your booking. We will send a confirmation notification directly to your dashboard.</p>
+                    
+                    <form id="appointmentForm" class="appointment-form">
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="formPatientName"><i class="fa-solid fa-user"></i> Patient Full Name</label>
+                                <input type="text" id="formPatientName" placeholder="John Doe" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="formPatientEmail"><i class="fa-solid fa-envelope"></i> Email Address</label>
+                                <input type="email" id="formPatientEmail" placeholder="patient@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="formPatientPhone"><i class="fa-solid fa-phone"></i> Phone Number</label>
+                                <input type="tel" id="formPatientPhone" placeholder="Enter 10 digit number" maxlength="10" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="formDate"><i class="fa-solid fa-calendar-days"></i> Preferred Date</label>
+                                <input type="date" id="formDate" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="formDeptSelect"><i class="fa-solid fa-building-user"></i> Department</label>
+                                <select id="formDeptSelect" required>
+                                    <option value="">Select Specialty</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="formDoctorSelect"><i class="fa-solid fa-user-doctor"></i> Specialist</label>
+                                <select id="formDoctorSelect" required disabled>
+                                    <option value="">First Select Department</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="formTimeSelect"><i class="fa-solid fa-clock"></i> Available Slots</label>
+                                <select id="formTimeSelect" required disabled>
+                                    <option value="">Select Doctor to see slots</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="formReason"><i class="fa-solid fa-stethoscope"></i> Reason for Visit</label>
+                                <select id="formReason" required>
+                                    <option value="">Select consultation type</option>
+                                    <option value="General Checkup">Routine General Checkup</option>
+                                    <option value="Follow-up">Medical Follow-up</option>
+                                    <option value="Diagnostic Review">Diagnostic/Lab Report Review</option>
+                                    <option value="Chronic Care">Chronic Symptoms Management</option>
+                                    <option value="Second Opinion">Second Opinion Assessment</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="input-group full-width">
+                            <label for="formMessage"><i class="fa-solid fa-comment-medical"></i> Additional Symptoms or Medical Notes (Optional)</label>
+                            <textarea id="formMessage" rows="4" placeholder="Describe symptoms, current medications or specific requests..."></textarea>
+                        </div>
+
+                        <div class="warning-box">
+                            <p><i class="fa-solid fa-circle-info"></i> Please note: Appointments booked via this form are demonstration schedules. Real-time slot allocation will later connect to hospital EHR calendars.</p>
+                        </div>
+
+                        <button type="submit" class="btn submit-btn">
+                            Book Confirmed Appointment <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HEALTH CHECKUP PACKAGES ================= -->
+        <section class="packages reveal" id="packages">
+            <h2 class="section-title">Health Checkup Packages</h2>
+            <p class="section-subtitle">Preventive health profiles tailored for you and your family</p>
+
+            <div class="package-grid" id="packagesGrid">
+                <!-- Populated via JS -->
+            </div>
+        </section>
+
+        <!-- ================= TESTIMONIALS ================= -->
+        <section class="testimonials reveal" id="testimonials">
+            <h2 class="section-title">What Our Patients Say</h2>
+            <p class="section-subtitle">Read firsthand reviews from patients who recovered through our portal</p>
+
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="patient-info">
+                        <img src="images/patient1.jpg" alt="Patient Priya">
+                        <div>
+                            <h3>Priya Mehta</h3>
+                            <h4>Cardiology Patient</h4>
+                        </div>
+                    </div>
+                    <p>"The cardiologist profile database made it easy to choose Dr. Mehta. The record sharing portal worked instantly, and the treatment was highly structured. Recoved in weeks!"</p>
+                    <div class="stars">★★★★★</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="patient-info">
+                        <img src="images/patient2.jpg" alt="Patient Rohan">
+                        <div>
+                            <h3>Rohan Sharma</h3>
+                            <h4>Dental Patient</h4>
+                        </div>
+                    </div>
+                    <p>"Clean UI and very simple booking steps. Picked my doctor, selected the 10:30 AM Wednesday slot, and showing the receipt card at the reception completed check-in."</p>
+                    <div class="stars">★★★★★</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="patient-info">
+                        <img src="images/patient3.jpg" alt="Patient Amit">
+                        <div>
+                            <h3>Amit Patil</h3>
+                            <h4>Orthopedic Patient</h4>
+                        </div>
+                    </div>
+                    <p>"The orthopedic rehabilitation support was outstanding. Uploaded my knee scans to the medical reports tab, got verified feedback, and healed completely. Very premium site!"</p>
+                    <div class="stars">★★★★★</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= EMERGENCY INFORMATION SECTION ================= -->
+        <section class="emergency-section reveal" id="emergency">
+            <div class="emergency-container">
+                <div class="emergency-text">
+                    <span class="badge-alert">EMERGENCY PROTOCOLS</span>
+                    <h2>24/7 Trauma Care & Emergency Services</h2>
+                    <p>Our trauma rooms and ambulance response fleets operate day and night. Use these pathways during critical situations:</p>
+                    
+                    <ul class="emergency-steps">
+                        <li>
+                            <span class="step-num">01</span>
+                            <div>
+                                <strong>Call Dispatch Hotline</strong>
+                                <p>Call our hotline: <strong>+91 99999 10899</strong>. Keep your location details ready.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-num">02</span>
+                            <div>
+                                <strong>Keep Records Ready</strong>
+                                <p>Prepare active medical histories, blood group detail, and current prescription charts.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-num">03</span>
+                            <div>
+                                <strong>First Aid Support</strong>
+                                <p>Our on-call doctors will guide you through crucial emergency procedures till arrival.</p>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="disclaimer-alert">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <strong>CRITICAL WARNING:</strong> For stroke, cardiac arrests, or major accidents, reach our emergency department directly without waiting for a booked slot.
+                    </div>
+                </div>
+                <div class="emergency-numbers-card">
+                    <h3>Emergency Contact Sheet</h3>
+                    <div class="contact-number-item">
+                        <span>Ambulance Dispatch</span>
+                        <strong>+91 99999 10800</strong>
+                    </div>
+                    <div class="contact-number-item">
+                        <span>Trauma Care Center</span>
+                        <strong>+91 99999 10801</strong>
+                    </div>
+                    <div class="contact-number-item">
+                        <span>ER Coordinator on Duty</span>
+                        <strong>+91 99999 10802</strong>
+                    </div>
+                    <div class="contact-number-item">
+                        <span>Blood Bank Hotline</span>
+                        <strong>+91 99999 10803</strong>
+                    </div>
+                    <p class="card-caption">All numbers are demo placeholders for hospital setup verification.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= FAQ ================= -->
+        <section class="faq reveal" id="faq">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-subtitle">Clarifications regarding booking, privacy controls, and AI features</p>
+
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        How secure is my patient medical record data?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Your health privacy is our highest priority. All medical histories and diagnostic files are stored locally in secure sessions. No medical details are visible publicly. Patients retain granular control and must explicitly authorize specific doctors to view their records.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Is the AI Health Assistant medical advice?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>No. The AI Assistant acts as an educational companion to translate complex lab jargon, organize checkup logs, or suggest standard clinic areas for symptoms. It does not provide medical diagnoses or replace consultations with licensed practitioners.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Can I cancel or reschedule my appointments online?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes. Registered patients can log into their Patient Dashboard, go to 'My Appointments', and instantly select Reschedule or Cancel. System notifications will update accordingly.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        How do doctors access patient files?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Doctors can only access records of patients with whom they have confirmed consultations, and only if the patient has activated the 'Share Record' permission for that specific doctor ID on their dashboard.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Are emergency services available 24/7?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes. Our critical care unit and ambulance dispatches operate 24 hours a day, 365 days a year. Contact our on-duty ER coordinator at the hotline details shown above.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CONTACT ================= -->
+        <section class="contact reveal" id="contact">
+            <h2 class="section-title">Contact Us</h2>
+            <p class="section-subtitle">Get in touch with our support desk or locate our health complex</p>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>MediCare+ Health Hub</h3>
+                    <p><i class="fa-solid fa-location-dot"></i> Bandra Kurla Complex, Mumbai, MH, 400051</p>
+                    <p><i class="fa-solid fa-phone"></i> +91 22 8888 7777 (Demo Desk)</p>
+                    <p><i class="fa-solid fa-envelope"></i> contact@medicareplus.com</p>
+                    <p><i class="fa-solid fa-clock"></i> OPD: 09:00 AM - 08:00 PM (Emergency: 24/7)</p>
+                    
+                    <div class="hospital-alert">
+                        <p><strong>Note for visitors:</strong> Valet parking is available at the main entrance. Please carry digital booking barcodes for express registration checks.</p>
+                    </div>
+                </div>
+
+                <div class="contact-map">
+                    <iframe src="https://www.google.com/maps?q=Bandra+Kurla+Complex+Mumbai&output=embed" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========= DOCTOR PROFILE MODAL ========= -->
+    <div class="modal-overlay" id="doctorProfileModal">
+        <div class="modal-card">
+            <button class="close-modal-btn" id="closeProfileModal">&times;</button>
+            <div class="modal-body" id="profileModalBody">
+                <!-- Populate dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========= BOOKING RECEIPT CONFIRMATION MODAL ========= -->
+    <div class="modal-overlay" id="bookingReceiptModal">
+        <div class="modal-card receipt-card">
+            <button class="close-modal-btn" id="closeReceiptModal">&times;</button>
+            <div class="receipt-header">
+                <div class="icon-success"><i class="fa-solid fa-circle-check"></i></div>
+                <h3>Appointment Requested</h3>
+                <p>Status: <span class="status-badge-pending">Pending Approval</span></p>
+            </div>
+            <div class="receipt-body" id="receiptModalBody">
+                <!-- Dynamic details -->
+            </div>
+            <div class="receipt-footer">
+                <p><i class="fa-solid fa-circle-exclamation"></i> Show this slip at the department reception on arrival. Please arrive 15 minutes before your scheduled slot.</p>
+                <button class="btn btn-full" id="receiptDoneBtn">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========= FLOATING AI CHATBOT SYSTEM ========= -->
+    <div class="ai-chatbot-widget" id="chatbotWidget">
+        <div class="chatbot-header">
+            <div class="chatbot-title">
+                <i class="fa-solid fa-robot"></i>
+                <div>
+                    <h4>MediCare+ Assistant</h4>
+                    <span>Educational Support</span>
+                </div>
+            </div>
+            <button class="chatbot-minimize-btn" id="chatbotMinimizeBtn">&times;</button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="chat-message ai-message">
+                <p>Hello! I am your AI Health Assistant. I can explain lab tests, help you select medical specialties, or write doctor consultation notes. How can I assist you?</p>
+            </div>
+            <div class="suggested-queries">
+                <button class="suggested-query-btn">What does my medical report mean?</button>
+                <button class="suggested-query-btn">Which department should I visit?</button>
+                <button class="suggested-query-btn">What is the difference between a cardiologist and a neurologist?</button>
+            </div>
+        </div>
+        <div class="chatbot-disclaimer">
+            <p>AI answers are for educational purposes and not clinical diagnoses.</p>
+        </div>
+        <form class="chatbot-input-area" id="chatbotInputForm">
+            <input type="text" id="chatbotInput" placeholder="Ask something..." autocomplete="off">
+            <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+    </div>
+
+    <!-- Floating Chat Button Trigger -->
+    <button class="ai-chat-trigger" id="chatbotTrigger" title="Open AI Health Assistant">
+        <i class="fa-solid fa-robot"></i>
+        <span class="trigger-label">AI Assistant</span>
+    </button>
+
+    <!-- ========= FOOTER ========= -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-box">
+                <h3><i class="fa-solid fa-heart-pulse text-sky"></i> MediCare+</h3>
+                <p>
+                    A premium digital healthcare network providing clinical excellence and integrated patient portals.
+                </p>
+                <div class="footer-socials">
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-box">
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#departments">Departments</a>
+                <a href="#doctors">Find a Doctor</a>
+                <a href="#packages">Health Packages</a>
+            </div>
+
+            <div class="footer-box">
+                <h3>Specialty Areas</h3>
+                <a href="#doctors" onclick="filterByDeptName('Cardiology')">Cardiology</a>
+                <a href="#doctors" onclick="filterByDeptName('Neurology')">Neurology</a>
+                <a href="#doctors" onclick="filterByDeptName('Orthopedics')">Orthopedics</a>
+                <a href="#doctors" onclick="filterByDeptName('Pediatrics')">Pediatrics</a>
+                <a href="#doctors" onclick="filterByDeptName('Dentistry')">Dentistry</a>
+            </div>
+
+            <div class="footer-box">
+                <h3>Emergency Contact</h3>
+                <p><strong>Hotline:</strong> +91 99999 10899</p>
+                <p><strong>ER Center:</strong> +91 99999 10801</p>
+                <p><strong>Email:</strong> er@medicareplus.com</p>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="copyright">
+            &copy; 2026 MediCare+. All Rights Reserved. Designed for verified health service networks.
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="topBtn"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <!-- JavaScript Data and Core Logic -->
+    <script src="js/data.js"></script>
+    <script src="js/api.js"></script>
+    <script src="script.js"></script>
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const dashboardBtn = document.getElementById("dashboardNavBtn");
+
+    if (!dashboardBtn) return;
+
+    const token = localStorage.getItem("token");
+    const currentUser = JSON.parse(
+        localStorage.getItem("currentUser")
+    );
+
+    if (token && currentUser) {
+
+        dashboardBtn.textContent = "My Dashboard";
+
+        if (currentUser.role === "doctor") {
+            dashboardBtn.href = "doctor-dashboard.html";
+        }
+        else if (currentUser.role === "admin") {
+            dashboardBtn.href = "admin.html";
+        }
+        else {
+            dashboardBtn.href = "dashboard.html";
+        }
+
+    } else {
+
+        dashboardBtn.textContent = "Dashboard";
+        dashboardBtn.href = "auth.html";
+
+    }
+});
+</script>
+
+</body>
+</html>

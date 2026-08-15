@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Portal | MediCare+</title>
+    <!-- Google Font - Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        :root {
+            --sidebar-width: 260px;
+            --sidebar-bg: #0F172A;
+            --sidebar-color: #94A3B8;
+            --sidebar-hover: #1E293B;
+            --sidebar-active: #0EA5E9;
+            --panel-bg: #F8FAFC;
+        }
+
+        body {
+            background: var(--panel-bg);
+            min-height: 100vh;
+            display: flex;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* ========= SIDEBAR LAYOUT ========= */
+        .dashboard-sidebar {
+            width: var(--sidebar-width);
+            background: var(--sidebar-bg);
+            color: #ffffff;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-brand {
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffffff;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .sidebar-brand i {
+            color: var(--sidebar-active);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 20px 0;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .sidebar-item {
+            margin: 4px 16px;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: var(--sidebar-color);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .sidebar-link:hover {
+            background: var(--sidebar-hover);
+            color: #ffffff;
+        }
+
+        .sidebar-item.active .sidebar-link {
+            background: var(--sidebar-active);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .sidebar-logout {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding: 15px 0;
+        }
+
+        /* ========= MAIN CONTENT LAYOUT ========= */
+        .dashboard-main {
+            margin-left: var(--sidebar-width);
+            flex-grow: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+
+        /* ========= TOP BAR HEADER ========= */
+        .dashboard-header {
+            background: #ffffff;
+            padding: 16px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .header-title-area h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0F172A;
+        }
+
+        .header-title-area p {
+            font-size: 12px;
+            color: #64748B;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .notification-bell-trigger {
+            position: relative;
+            font-size: 20px;
+            color: #64748B;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .notification-bell-trigger:hover {
+            color: #0F172A;
+        }
+
+        .bell-dot {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 8px;
+            height: 8px;
+            background: #EF4444;
+            border-radius: 50%;
+            border: 2px solid #ffffff;
+        }
+
+        .header-profile-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .header-profile-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #E2E8F0;
+            color: #0F172A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .header-profile-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #0F172A;
+        }
+
+        .header-profile-info span {
+            font-size: 12px;
+            color: #64748B;
+        }
+
+        /* ========= CENTRAL CONTAINER ========= */
+        .dashboard-body {
+            padding: 30px;
+            flex-grow: 1;
+        }
+
+        /* ========= PANELS CONTENT ========= */
+        .dashboard-panel {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .dashboard-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ========= OVERVIEW STYLES ========= */
+        .overview-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-badge-card {
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            border: 1px solid #E2E8F0;
+        }
+
+        .stat-badge-info h3 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0F172A;
+        }
+
+        .stat-badge-info p {
+            font-size: 13px;
+            color: #64748B;
+            margin-top: 4px;
+        }
+
+        .stat-badge-icon {
+            font-size: 28px;
+            width: 55px;
+            height: 55px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-blue { background: #E0F2FE; color: #0EA5E9; }
+        .icon-green { background: #DCFCE7; color: #16A34A; }
+        .icon-yellow { background: #FEF9C3; color: #CA8A04; }
+        .icon-purple { background: #F3E8FF; color: #9333EA; }
+
+        .overview-sections-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
+
+        .card-panel {
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 24px;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            margin-bottom: 25px;
+        }
+
+        .card-panel-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #F1F5F9;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        .card-panel-title h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0F172A;
+        }
+
+        .upcoming-apt-card {
+            background: linear-gradient(135deg, #0EA5E9 0%, #1E3A8A 100%);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .upcoming-apt-details h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .upcoming-apt-details p {
+            font-size: 13px;
+            opacity: 0.85;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 4px 0;
+        }
+
+        .upcoming-apt-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .quick-actions-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .quick-action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #0F172A;
+            font-weight: 600;
+            font-size: 13px;
+            gap: 8px;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .quick-action-btn:hover {
+            border-color: #0EA5E9;
+            background: #E0F2FE;
+            color: #0ea5e9;
+        }
+
+        .quick-action-btn i {
+            font-size: 22px;
+        }
+
+        /* ========= GENERAL COMPONENT STYLES ========= */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-actions-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 25px;
+            border-top: 1px solid #F1F5F9;
+            padding-top: 20px;
+        }
+
+        .dashboard-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .dashboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .dashboard-table th {
+            background: #F8FAFC;
+            padding: 14px 16px;
+            color: #475569;
+            font-weight: 600;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .dashboard-table td {
+            padding: 14px 16px;
+            color: #1E293B;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-confirmed { background: #DCFCE7; color: #16A34A; }
+        .status-pending { background: #FEF9C3; color: #CA8A04; }
+        .status-cancelled { background: #FEE2E2; color: #EF4444; }
+        .status-completed { background: #E0F2FE; color: #0EA5E9; }
+
+        .btn-sm-action {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            margin-right: 6px;
+        }
+
+        .btn-cancel { background: #FEE2E2; color: #EF4444; }
+        .btn-cancel:hover { background: #FCA5A5; }
+        .btn-reschedule { background: #E2E8F0; color: #475569; }
+        .btn-reschedule:hover { background: #CBD5E1; }
+
+        /* ========= RECORD SHARING CONTROLS ========= */
+        .doctor-share-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .share-doctor-card {
+            background: #ffffff;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.01);
+        }
+
+        .share-doctor-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .share-doctor-info img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .share-doctor-info h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #0F172A;
+        }
+
+        .share-doctor-info p {
+            font-size: 11px;
+            color: #64748B;
+        }
+
+        /* Toggle switch */
+        .toggle-switch-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 48px;
+            height: 24px;
+        }
+
+        .toggle-switch-wrapper input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #CBD5E1;
+            transition: .3s;
+            border-radius: 24px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: #0EA5E9;
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(24px);
+        }
+
+        /* ========= REPORTS STYLES ========= */
+        .upload-drag-area {
+            border: 2px dashed #CBD5E1;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            background: #F8FAFC;
+            transition: all 0.3s;
+            margin-bottom: 25px;
+        }
+
+        .upload-drag-area:hover {
+            border-color: #0EA5E9;
+            background: #E0F2FE;
+        }
+
+        .upload-drag-area i {
+            font-size: 36px;
+            color: #94A3B8;
+            margin-bottom: 12px;
+        }
+
+        .upload-drag-area h4 {
+            font-size: 15px;
+            color: #1E293B;
+            margin-bottom: 6px;
+        }
+
+        .upload-drag-area p {
+            font-size: 12px;
+            color: #64748B;
+        }
+
+        /* ========= LAB REPORTS RESULTS STYLES ========= */
+        .lab-result-item-card {
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .lab-result-header {
+            background: #F8FAFC;
+            padding: 12px 20px;
+            font-weight: 600;
+            font-size: 14px;
+            border-bottom: 1px solid #E2E8F0;
+            display: flex;
+            justify-content: space-between;
+            color: #0F172A;
+        }
+
+        /* ========= CHATBOT FULL PANEL STYLES ========= */
+        .chat-full-panel {
+            background: #ffffff;
+            border-radius: 15px;
+            border: 1px solid #E2E8F0;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-full-messages {
+            flex-grow: 1;
+            padding: 24px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: #F8FAFC;
+        }
+
+        .chat-full-input-area {
+            padding: 16px 24px;
+            border-top: 1px solid #E2E8F0;
+            display: flex;
+            gap: 15px;
+        }
+
+        .chat-full-input-area input {
+            flex-grow: 1;
+            padding: 14px 20px;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .chat-full-input-area input:focus {
+            border-color: #0EA5E9;
+        }
+
+        /* ========= VACCINATIONS & PACKAGES STYLES ========= */
+        .vaccine-badge {
+            background: #E0F2FE;
+            color: #0EA5E9;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ========= RESPONSIVE BAR TRIES ========= */
+        .mobile-header-toggle {
+            display: none;
+            font-size: 24px;
+            color: #ffffff;
+            cursor: pointer;
+            margin-right: 15px;
+        }
+
+        @media (max-width: 992px) {
+            .dashboard-sidebar {
+                left: -260px;
+            }
+            .dashboard-sidebar.active {
+                left: 0;
+            }
+            .dashboard-main {
+                margin-left: 0;
+            }
+            .mobile-header-toggle {
+                display: block;
+                color: #0F172A;
+            }
+            .overview-sections-row {
+                grid-template-columns: 1fr;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========= SIDEBAR ========= -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+        <div class="sidebar-brand">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <span>MediCare+</span>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li class="sidebar-item active" data-tab="overview">
+                <a class="sidebar-link"><i class="fa-solid fa-gauge"></i> Overview</a>
+            </li>
+            <li class="sidebar-item" data-tab="profile">
+                <a class="sidebar-link"><i class="fa-solid fa-user-pen"></i> My Profile</a>
+            </li>
+            <li class="sidebar-item" data-tab="appointments">
+                <a class="sidebar-link"><i class="fa-solid fa-calendar-check"></i> Appointments</a>
+            </li>
+            <li class="sidebar-item" data-tab="records">
+                <a class="sidebar-link"><i class="fa-solid fa-file-medical"></i> Medical Records</a>
+            </li>
+            <li class="sidebar-item" data-tab="reports">
+                <a class="sidebar-link"><i class="fa-solid fa-folder-open"></i> Medical Reports</a>
+            </li>
+            <li class="sidebar-item" data-tab="prescriptions">
+                <a class="sidebar-link"><i class="fa-solid fa-prescription"></i> Prescriptions</a>
+            </li>
+            <li class="sidebar-item" data-tab="medications">
+                <a class="sidebar-link"><i class="fa-solid fa-capsules"></i> Medications</a>
+            </li>
+            <li class="sidebar-item" data-tab="lab">
+                <a class="sidebar-link"><i class="fa-solid fa-vial"></i> Lab Reports</a>
+            </li>
+            <li class="sidebar-item" data-tab="vaccines">
+                <a class="sidebar-link"><i class="fa-solid fa-syringe"></i> Vaccinations</a>
+            </li>
+            <li class="sidebar-item" data-tab="notifications">
+                <a class="sidebar-link"><i class="fa-solid fa-bell"></i> Notifications <span class="badge-num" id="sideBadgeNot">0</span></a>
+            </li>
+            <li class="sidebar-item" data-tab="assistant">
+                <a class="sidebar-link"><i class="fa-solid fa-robot"></i> AI Health Assistant</a>
+            </li>
+            <li class="sidebar-item" data-tab="settings">
+                <a class="sidebar-link"><i class="fa-solid fa-gears"></i> Settings</a>
+            </li>
+        </ul>
+
+        <div class="sidebar-logout">
+            <li class="sidebar-item" style="list-style: none;">
+                <a class="sidebar-link" onclick="handleDashboardLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+            </li>
+        </div>
+    </aside>
+
+    <!-- ========= MAIN CONTENT AREA ========= -->
+    <div class="dashboard-main">
+        
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div style="display: flex; align-items: center;">
+                <div class="mobile-header-toggle" id="sidebarToggleBtn">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+                <div class="header-title-area">
+                    <h2 id="headerTitle">Dashboard Overview</h2>
+                    <p>Welcome back to your personalized care portal.</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <div class="notification-bell-trigger" onclick="switchActiveTab('notifications')">
+                    <i class="fa-solid fa-bell"></i>
+                    <div class="bell-dot" id="bellDot" style="display: none;"></div>
+                </div>
+
+                <div class="header-profile-badge" onclick="switchActiveTab('profile')">
+                    <div class="header-profile-avatar" id="headerInitials">JD</div>
+                    <div class="header-profile-info">
+                        <h4 id="headerUserName">Patient Name</h4>
+                        <span>Patient Account</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Body Panel Area -->
+        <div class="dashboard-body">
+
+            <!--Alert Notification Banner -->
+            <div id="dashboardToastAlert"></div>
+
+            <!-- ================= TAB: OVERVIEW ================= -->
+            <div class="dashboard-panel active" id="panel-overview">
+                
+                <!-- Counter Badges -->
+                <div class="overview-stats-grid">
+                    <div class="stat-badge-card">
+                        <div class="stat-badge-info">
+                            <h3 id="statTotalApts">0</h3>
+                            <p>Appointments</p>
+                        </div>
+                        <div class="stat-badge-icon icon-blue">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                    </div>
+                    <div class="stat-badge-card">
+                        <div class="stat-badge-info">
+                            <h3 id="statTotalReports">0</h3>
+                            <p>Medical Reports</p>
+                        </div>
+                        <div class="stat-badge-icon icon-green">
+                            <i class="fa-solid fa-folder-open"></i>
+                        </div>
+                    </div>
+                    <div class="stat-badge-card">
+                        <div class="stat-badge-info">
+                            <h3 id="statTotalPres">0</h3>
+                            <p>Prescriptions</p>
+                        </div>
+                        <div class="stat-badge-icon icon-purple">
+                            <i class="fa-solid fa-prescription"></i>
+                        </div>
+                    </div>
+                    <div class="stat-badge-card">
+                        <div class="stat-badge-info">
+                            <h3 id="statTotalNots">0</h3>
+                            <p>Alerts & Notifications</p>
+                        </div>
+                        <div class="stat-badge-icon icon-yellow">
+                            <i class="fa-solid fa-bell"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overview-sections-row">
+                    <!-- Left Section: Upcoming and Actions -->
+                    <div>
+                        <!-- Upcoming Consultation -->
+                        <div class="card-panel">
+                            <div class="card-panel-title">
+                                <h3>Upcoming Medical Consultation</h3>
+                                <a class="btn-text-link" onclick="switchActiveTab('appointments')">Manage Appointments &rarr;</a>
+                            </div>
+                            <div id="overviewUpcomingCard">
+                                <!-- Dynamic -->
+                            </div>
+                        </div>
+
+                        <!-- Recent Files Overview -->
+                        <div class="card-panel">
+                            <div class="card-panel-title">
+                                <h3>Recent Medical Reports</h3>
+                                <a class="btn-text-link" onclick="switchActiveTab('reports')">View All Files &rarr;</a>
+                            </div>
+                            <div class="dashboard-table-wrapper">
+                                <table class="dashboard-table">
+                                    <thead>
+                                        <tr>
+                                            <th>File Name</th>
+                                            <th>Type</th>
+                                            <th>Date Uploaded</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="overviewReportsTableBody">
+                                        <!-- Dynamic -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Section: Shortcuts -->
+                    <div>
+                        <div class="card-panel">
+                            <div class="card-panel-title">
+                                <h3>Portal Quick Actions</h3>
+                            </div>
+                            <div class="quick-actions-list">
+<a href="index.html#appointment" class="quick-action-btn">
+                                    <i class="fa-solid fa-calendar-plus" style="color: #0EA5E9;"></i>
+                                    <span>Book Slot</span>
+                                </a>
+                                <a onclick="switchActiveTab('reports')" class="quick-action-btn">
+                                    <i class="fa-solid fa-file-arrow-up" style="color: #16A34A;"></i>
+                                    <span>Upload Report</span>
+                                </a>
+<a href="index.html#doctors" class="quick-action-btn">
+                                    <i class="fa-solid fa-user-doctor" style="color: #9333EA;"></i>
+                                    <span>Find Doctor</span>
+                                </a>
+                                <a onclick="switchActiveTab('assistant')" class="quick-action-btn">
+                                    <i class="fa-solid fa-robot" style="color: #CA8A04;"></i>
+                                    <span>AI Assistant</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Quick Clinical profile snippet -->
+                        <div class="card-panel">
+                            <div class="card-panel-title">
+                                <h3>Active Clinical File</h3>
+                            </div>
+                            <div style="font-size: 13px; line-height: 1.6;">
+                                <p><strong>Blood Group:</strong> <span id="quickBloodGroup">--</span></p>
+                                <p><strong>Allergies:</strong> <span id="quickAllergies">--</span></p>
+                                <p><strong>Chronic Conditions:</strong> <span id="quickConditions">--</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ================= TAB: PROFILE ================= -->
+            <div class="dashboard-panel" id="panel-profile">
+                <div class="card-panel">
+                    <div class="card-panel-title">
+                        <h3>Edit Patient Profile Info</h3>
+                    </div>
+                    <form id="profileForm">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="profName">Full Name</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-user"></i>
+                                    <input type="text" id="profName" required>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="profEmail">Email Address</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-envelope"></i>
+                                    <input type="email" id="profEmail" required disabled>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-grid" style="margin-top: 15px;">
+                            <div class="input-group">
+                                <label for="profPhone">Phone Number</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <input type="tel" id="profPhone" required>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="profDob">Date of Birth</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-calendar"></i>
+                                    <input type="date" id="profDob" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-grid" style="margin-top: 15px;">
+                            <div class="input-group">
+                                <label for="profGender">Gender</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-venus-mars"></i>
+                                    <select id="profGender" required>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="profBlood">Blood Group</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-droplet"></i>
+                                    <input type="text" id="profBlood">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-grid" style="margin-top: 15px;">
+                            <div class="input-group">
+                                <label for="profAllergies">Known Allergies</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-circle-exclamation"></i>
+                                    <input type="text" id="profAllergies">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="profConditions">Chronic Conditions</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-notes-medical"></i>
+                                    <input type="text" id="profConditions">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions-row">
+                            <button type="submit" class="btn">Save Profiles Info</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+<!-- ================= TAB: APPOINTMENTS ================= -->
+            <div class="dashboard-panel" id="panel-appointments">
+                <div class="card-panel">
+                    <div class="card-panel-title">
+                        <h3>My Booking History</h3>
+                        <a href="index.html#appointment" class="btn btn-sm">Schedule Consult</a>
+                    </div>
+                    <div class="dashboard-table-wrapper">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Ref ID</th>
+                                    <th>Doctor Name</th>
+                                    <th>Specialty</th>
+                                    <th>Date</th>
+                                    <th>Time Slot</th>
+                                    <th>Status</th>
+                                    <th>Consult Type</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="appointmentsTableBody">
+                                <!-- Dynamic -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= TAB: MEDICAL RECORDS ================= -->
+            <div class="dashboard-panel" id="panel-records">
+                
+                <!-- Clinical Summary -->
+                <div class="card-panel">
+                    <div class="card-panel-title">
+                        <h3>Detailed Medical File Summary</h3>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                        <div>
+                            <p style="margin-bottom: 12px;"><strong>Allergies:</strong> <span id="recsAllergies">None</span></p>
+                            <p style="margin-bottom: 12px;"><strong>Chronic Diagnoses:</strong> <span id="recsConditions">None</span></p>
+                        </div>
+                        <div>
+                            <p style="margin-bottom: 12px;"><strong>Blood Group:</strong> <span id="recsBlood">--</span></p>
+                            <p style="margin-bottom: 12px;"><strong>Surgical History:</strong> <span id="recsHistory">None</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Record Sharing -->
+                <div class="card-panel">
+                    <div class="card-panel-title">
+                        <h3>HIPAA Clinical Sharing Controls</h3>
+                    </div>
+                    <p style="font-size: 13px; color:#64748B; margin-bottom: 20px;">
+                        Below are the medical practitioners verified on MediCare+. Toggle the switch on to authorize them to view your diagnostic files and medical records. Turn it off to immediately revoke file access.
+                    </p>
+                    
+                    <div class="doctor-share-card-grid" id="shareDoctorsGrid">
+                        <!-- Dynamic -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= TAB: MEDICAL REPORTS ================= -->
+            <div class="dashboard-panel" id="panel-reports">
+                
+                <!-- Drag and Drop upload placeholder -->
+                <div class="card-panel">
+                    <div class="card-panel-title">
+                        <h3>Secure File Uploader</h3>
+                    </div>
+                    
+                    <div class="upload-drag-area" id="uploadDragArea" onclick="document.getElementById('reportFileInput').click()">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <h4>Drag and drop medical file here</h4>
+                        <p>Supports PDF, JPG, PNG up to 10MB</p>
+                        <input type="file" id="reportFileInput" style="display: none;" accept=".pdf,.jpg,.jpeg,.png">
+                    </div>
+
+                    <div class="form-grid" id="customUploadFields" style="display: none; border-top: 1px solid #E2E8F0; padding-top: 20px;">
+                        <div class="input-group">
+                            <label for="uploadFileName">Custom Report Title</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-file-lines"></i>
+                                <input type="text" id="uploadFileName" placeholder="e.g. Lipids Blood Test May">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="uploadFileType">Report Type</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-filter"></i>
+                                <select id="uploadFileType">
+                                    <option value="Complete Blood Count">Hematology / Blood Count</option>
+                                    <option value="Cardiovascular Scan">ECG / Echo Scan</option>
+                                    <option value="Pathology Test">Biochemistry / Urine Scan</option>
+                                    <option value="Radiology Report">Chest X-Ray / MRI Scan</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div style="grid-column: span 2; display: flex; justify-content: flex-end; gap: 12px;">
+                            <button class="btn btn-secondary" onclick="cancelFileSelection()">Cancel</button>
+                            <button class="btn" onclick="submitFileReport()">Confirm Upload</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports Listing -->
+                <div class="card-panel">
+                    <div class="card-panel-title">
+                        <h3>Uploaded Diagnostic Files</h3>
+                    </div>
+                    <div class="dashboard-table-wrapper">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Report Title</th>
+                                    <th>File Category</th>
+                                    <th>Date Uploaded</th>
+                                    <th>Size</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportsTableBody">
+                                <!-- Dynamic -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= TAB: PRESCRIPTIONS ================= -->
+            <div class="dashboard-panel" id="panel-prescriptions">
+                <div class="card-panel">
+                    <div class="card-panel-title">
+                        <h3>Active Medical Prescriptions</h3>
+                    </div>
+                    <div class="disclaimer-alert" style="margin-bottom: 25px;">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <strong>Clinical Disclaimer:</strong> Prescriptions rendered below are provided as demo items from consultations. Please seek certified apothecary verification before purchasing drugs.
+                    </div>
+                    
+                    <div id="prescriptionsContainer">
+                        <!-- Dynamic -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= TAB: MEDICATIONS ================= -->
+            <div class="dashboard-panel" id="panel-medications">
+                
+                <!-- Add Medication Tracker -->
+                <div class="card-panel">
+                    <div class="card-panel-title">
+                        <h3>Medication Schedule Tracker</h3>
+                    </div>
+                    <form id="addMedicationForm">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="medName">Medicine Name & Strength</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-pills"></i>
+                                    <input type="text" id="medName" placeholder="e.g. Amlodipine 5mg" required>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="medDosage">Dosage Schedule</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-chart-simple"></i>
+                                    <input type="text" id="medDosage" placeholder="e.g. 1 tablet daily" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="input-group" style="margin-top: 15px;">
+                            <label for="medInstructions">Dosage Instructions</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-receipt"></i>
+                                <input type="text" id="medInstructions" placeholder="e.g. Take post breakfast with warm water" required>
+                            </div>
+                        </div>
+                        <div class="form-actions-row">
+                            <button type="submit" class="btn">Add Active Medication</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Active Medications list -->
+                <div class="card-panel">
+                    <div class="card-panel-title">
+                        <h3>Currently Tracked Medicines</h3>
+                    </div>
+                    <div class="dashboard-table-wrapper">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Medicine Name</th>
+                                    <th>Dosage</th>
+                                    <th>Special Instructions</th>
+                                    <th>Tracking Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="medicationsTableBody">
+                                <!-- Dynamic -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= TAB: LAB REPORTS ================= -->
+            <div class="dashboard-panel" id="panel-lab">
+                <div class="card-panel">
+                    <div class="card-panel-title">
+                        <h3>Detailed Laboratory Analyses</h3>
+                    </div>
+                    
+                    <div id="labReportsContainer">
+                        <!-- Dynamic -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= TAB: VACCINATIONS ================= -->
+            <div class="dashboard-panel" id="panel-vaccines">
+                <div class="card-panel">
+                    <div class="card-panel-title">
+                        <h3>Vaccination History Log</h3>
+                    </div>
+                    <div class="dashboard-table-wrapper">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Immunization Profile</th>
+                                    <th>Administration Date</th>
+                                    <th>Status Badge</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vaccinesTableBody">
+                                <!-- Dynamic -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= TAB: NOTIFICATIONS ================= -->
+            <div class="dashboard-panel" id="panel-notifications">
+                <div class="card-panel">
+                    <div class="card-panel-title">
+                        <h3>Alert Notifications Center</h3>
+                        <button class="btn btn-secondary btn-sm" onclick="clearAllPanelNotifications()">Clear All Alerts</button>
+                    </div>
+                    <div id="notificationsContainer" style="display: flex; flex-direction: column; gap: 15px;">
+                        <!-- Dynamic -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= TAB: AI ASSISTANT ================= -->
+            <div class="dashboard-panel" id="panel-assistant">
+                <div class="chat-full-panel">
+                    <div class="chat-full-messages" id="panelChatMessages">
+                        <div class="chat-message ai-message">
+                            <p>Hello! I am your AI Health Assistant. I am ready to translate complex medical files, answer symptom questions, or summarize checkup instructions.</p>
+                        </div>
+                        <div class="suggested-queries" style="margin-top: 15px;">
+                            <button class="suggested-query-btn">What does my medical report mean?</button>
+                            <button class="suggested-query-btn">Which department should I visit?</button>
+                            <button class="suggested-query-btn">What is the difference between a cardiologist and a neurologist?</button>
+                            <button class="suggested-query-btn">What information should I discuss with my doctor?</button>
+                        </div>
+                    </div>
+                    <div class="chatbot-disclaimer" style="padding: 10px 24px; border-top: 1px solid #E2E8F0; background: #FFFBEB; color: #B45309; font-size:12px; display:flex; align-items:center; gap:8px;">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <p>AI-generated information is for educational purposes only and is not a medical diagnosis or substitute for professional medical advice.</p>
+                    </div>
+                    <form class="chat-full-input-area" id="panelChatForm">
+                        <input type="text" id="panelChatInput" placeholder="Ask anything about reports or clinics..." autocomplete="off">
+                        <button type="submit" class="btn"><i class="fa-solid fa-paper-plane"></i> Send</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ================= TAB: SETTINGS ================= -->
+            <div class="dashboard-panel" id="panel-settings">
+                <div class="card-panel">
+                    <div class="card-panel-title">
+                        <h3>Security Credentials Settings</h3>
+                    </div>
+                    <form id="settingsPasswordForm">
+                        <div class="input-group">
+                            <label for="oldPass">Current Security Password</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock"></i>
+                                <input type="password" id="oldPass" required>
+                            </div>
+                        </div>
+                        <div class="form-grid" style="margin-top: 15px;">
+                            <div class="input-group">
+                                <label for="newPass">New Password</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-lock"></i>
+                                    <input type="password" id="newPass" minlength="6" required>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="newPassConfirm">Confirm New Password</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    <input type="password" id="newPassConfirm" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions-row">
+                            <button type="submit" class="btn">Update Password Credentials</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card-panel">
+                    <div class="card-panel-title">
+                        <h3>System Configuration</h3>
+                    </div>
+                    <p style="font-size: 13px; color: #64748B; margin-bottom: 20px;">Activate dashboard notifications alerts or clinical diagnostics updates.</p>
+                    <label class="toggle-switch-wrapper" style="margin-right: 15px;">
+                        <input type="checkbox" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span style="font-size: 14px; font-weight: 500;">Receive Real-Time Medical Email Notifications</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ========= APPOINTMENT RESCHEDULE MODAL overlay ========= -->
+    <div class="modal-overlay" id="rescheduleModal">
+        <div class="modal-card" style="max-width: 400px; padding: 25px;">
+            <button class="close-modal-btn" onclick="closeRescheduleModal()">&times;</button>
+            <h3 style="font-size:18px; font-weight:700; margin-bottom:15px;">Reschedule Appointment</h3>
+            <form id="rescheduleForm">
+                <input type="hidden" id="reschedAptId">
+                <div class="input-group">
+                    <label for="reschedDate">New Consultation Date</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-calendar"></i>
+                        <input type="date" id="reschedDate" required>
+                    </div>
+                </div>
+                <div class="input-group" style="margin-top: 15px;">
+                    <label for="reschedTime">Preferred Time Slot</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-clock"></i>
+                        <select id="reschedTime" required>
+                            <option value="09:00 AM - 10:00 AM">09:00 AM - 10:00 AM</option>
+                            <option value="10:30 AM - 11:30 AM">10:30 AM - 11:30 AM</option>
+                            <option value="11:30 AM - 12:30 PM">11:30 AM - 12:30 PM</option>
+                            <option value="01:00 PM - 02:00 PM">01:00 PM - 02:00 PM</option>
+                            <option value="02:00 PM - 03:00 PM">02:00 PM - 03:00 PM</option>
+                            <option value="03:00 PM - 04:00 PM">03:00 PM - 04:00 PM</option>
+                            <option value="04:00 PM - 05:00 PM">04:00 PM - 05:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-full" style="margin-top:20px;">Reschedule Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>
